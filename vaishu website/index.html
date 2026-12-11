@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie & Sweetest Sister, Vaishu 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins, Caveat & Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                        script: ['Dancing Script', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#fff5f7',
+                            100: '#ffe3e8',
+                            200: '#ffc9d4',
+                            300: '#ff9eb2',
+                            400: '#ff6687',
+                            500: '#f43f67',
+                        },
+                        cream: {
+                            50: '#fffdf9',
+                            100: '#fef8ed',
+                            200: '#fcf0d9',
+                        },
+                        lavender: {
+                            50: '#f8f6ff',
+                            100: '#efeaff',
+                            200: '#e0d6ff',
+                            400: '#9d7bff',
+                        },
+                        gold: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.2s infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(244, 63, 103, 0.55)' },
+                            '50%': { boxShadow: '0 0 25px 8px rgba(244, 63, 103, 0.25)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for 3D Flip Cards, Floating Particles & Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff5f7 0%, #fef8ed 50%, #f8f6ff 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 3D Perspective for Flip Cards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Floating Confetti / Hearts Particle Animation */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: floatUpAndFade 2.6s ease-out forwards;
+            user-select: none;
+        }
+
+        @keyframes floatUpAndFade {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.7) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-140px) scale(1.15) rotate(15deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-300px) scale(0.9) rotate(-15deg);
+            }
+        }
+
+        /* Subtle Ambient Background Sparkles */
+        .bg-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+            animation: ambientDrift 9s ease-in-out infinite;
+        }
+
+        @keyframes ambientDrift {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-22px) rotate(12deg); }
+        }
+
+        /* Custom Scrollbar for Letter Modal */
+        .letter-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 227, 232, 0.4);
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: rgba(244, 63, 103, 0.45);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 font-sans antialiased selection:bg-blush-200 selection:text-blush-500 relative min-h-screen">
+
+    <!-- Ambient Floating Decorative Elements -->
+    <div class="bg-sparkle top-12 left-6 text-2xl">✨</div>
+    <div class="bg-sparkle top-40 right-8 text-2xl" style="animation-delay: 2s;">💖</div>
+    <div class="bg-sparkle bottom-32 left-10 text-2xl" style="animation-delay: 4s;">🌸</div>
+    <div class="bg-sparkle bottom-16 right-6 text-2xl" style="animation-delay: 1.5s;">✨</div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+        <!-- =========================================================
+             1. WELCOME HERO & SURPRISE SECTION
+             ========================================================= -->
+        <section class="text-center space-y-6 animate-fade-in-up">
+            <!-- Top Pill Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-sm border border-blush-200 shadow-sm text-xs sm:text-sm font-medium text-blush-500">
+                <span>✨ Bestie & Sibling Edition</span>
+                <span>•</span>
+                <span>100% Pure Bond</span>
+            </div>
+
+            <!-- Main Titles -->
+            <div class="space-y-2">
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
+                    For My Bestie & Sweetest Sister, <span class="text-transparent bg-clip-text bg-gradient-to-r from-blush-500 via-pink-500 to-amber-500">Vaishu 💖</span>
+                </h1>
+                <p class="text-lg sm:text-xl font-handwriting text-slate-600 font-bold tracking-wide">
+                    From your Best Friend & Bro, Yash ✨
+                </p>
+            </div>
+
+            <!-- Featured Hero Photo Frame -->
+            <div class="relative max-w-xs sm:max-w-sm mx-auto pt-2">
+                <!-- Decorative Glow Behind Frame -->
+                <div class="absolute -inset-2 bg-gradient-to-tr from-blush-300 via-amber-200 to-lavender-200 rounded-[2rem] blur-md opacity-70 animate-pulse"></div>
+                
+                <div class="relative bg-white p-3 pb-5 rounded-[1.8rem] shadow-xl border-2 border-blush-100 transform transition duration-300 hover:scale-[1.02]">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-blush-50">
+                        <img 
+                            src="photo-1.jpg" 
+                            alt="Yash and Vaishu smiling together" 
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.src='https://placehold.co/400x500/ffe3e8/f43f67?text=Yash+%26+Vaishu+%F0%9F%92%96'"
+                        >
+                    </div>
+                    <div class="mt-3 flex items-center justify-between px-2">
+                        <span class="font-handwriting text-xl text-slate-700 font-bold">My Favorite Person 🥺✨</span>
+                        <span class="text-xs bg-blush-50 text-blush-500 px-2.5 py-1 rounded-full font-semibold">Forever Team</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Cute Surprise Button & Reveal Box -->
+            <div class="pt-2 space-y-4">
+                <button 
+                    id="surpriseBtn"
+                    onclick="triggerSurprise(event)"
+                    class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-400 to-pink-500 hover:from-blush-500 hover:to-pink-600 text-white font-semibold text-base sm:text-lg shadow-lg shadow-blush-300/50 active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                    <span>Tap for a Cute Surprise! 🎁</span>
+                </button>
+
+                <!-- Hidden Uplifting Surprise Message -->
+                <div id="surpriseMessage" class="hidden max-w-md mx-auto bg-white/90 backdrop-blur-md border-2 border-amber-200 rounded-2xl p-5 shadow-md text-center transform transition-all duration-300">
+                    <p class="text-2xl mb-1">🌟💖🎉</p>
+                    <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+                        Hey <span class="font-bold text-blush-500">Vaishu</span>! Just a reminder that you are the most precious sister and best friend anyone could ever ask for. Keep smiling always, bacha—your smile is literally magic! ✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. SPECIAL LETTER BUTTON SECTION (PROMINENT CTA)
+             ========================================================= -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-blush-200 shadow-lg text-center space-y-4 relative overflow-hidden">
+            <div class="absolute -top-6 -right-6 text-6xl opacity-15 select-none">💌</div>
+            <div class="absolute -bottom-6 -left-6 text-6xl opacity-15 select-none">💖</div>
+
+            <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold tracking-wide uppercase">
+                Heartfelt Note From Yash
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                A Special Letter For You 💌
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto">
+                I wrote something straight from my heart for my bestie & sweet sister. Tap below to read it!
+            </p>
+            <div class="pt-2">
+                <button 
+                    onclick="openLetterModal(event)"
+                    class="animate-pulse-glow inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-blush-500 to-amber-500 text-white font-bold text-base sm:text-lg shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+                >
+                    <span>Click to Open Your Letter 💌</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. INTERACTIVE FLIP CARDS ("Why Vaishu is the Best ✨")
+             ========================================================= -->
+        <section class="space-y-6">
+            <div class="text-center space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                    Why Vaishu is the Best ✨
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                    (Tap any card to flip & see a secret note! 👆)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Card 1 -->
+                <div class="flip-card h-48 sm:h-52 perspective-1000 cursor-pointer" onclick="flipCard(this, event)">
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-gradient-to-br from-blush-100 to-pink-50 border-2 border-blush-200 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-2 animate-float">🥺</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Cutest Sister Ever 🥺</h3>
+                            <span class="mt-2 text-xs font-semibold text-blush-500 bg-white/80 px-3 py-1 rounded-full">Tap to flip ✨</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-blush-500 to-pink-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                            <p class="text-base sm:text-lg font-medium leading-relaxed">
+                                "No matter what, your smile makes everything brighter, bacha!" 💖
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card h-48 sm:h-52 perspective-1000 cursor-pointer" onclick="flipCard(this, event)">
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-gradient-to-br from-amber-100 to-cream-100 border-2 border-amber-200 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-2 animate-float" style="animation-delay: 0.5s;">🌟</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Purest Heart & Best Vibe 🌟</h3>
+                            <span class="mt-2 text-xs font-semibold text-amber-600 bg-white/80 px-3 py-1 rounded-full">Tap to flip ✨</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-amber-500 to-orange-400 text-white p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                            <p class="text-base sm:text-lg font-medium leading-relaxed">
+                                "You're not just my best friend, you're the sister I'm luckiest to have." ✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card h-48 sm:h-52 perspective-1000 cursor-pointer" onclick="flipCard(this, event)">
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-gradient-to-br from-lavender-100 to-purple-50 border-2 border-lavender-200 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-2 animate-float" style="animation-delay: 1s;">🤝</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Partner in Crime 🤝</h3>
+                            <span class="mt-2 text-xs font-semibold text-purple-600 bg-white/80 px-3 py-1 rounded-full">Tap to flip ✨</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-purple-500 to-indigo-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                            <p class="text-base sm:text-lg font-medium leading-relaxed">
+                                "Through all the fun, madness, and random talks—always team Yash & Vaishu!" 🚀
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card h-48 sm:h-52 perspective-1000 cursor-pointer" onclick="flipCard(this, event)">
+                    <div class="flip-card-inner shadow-md rounded-3xl">
+                        <!-- Front -->
+                        <div class="flip-card-front bg-gradient-to-br from-rose-100 to-cream-100 border-2 border-rose-200 p-6 flex flex-col items-center justify-center text-center">
+                            <span class="text-4xl mb-2 animate-float" style="animation-delay: 1.5s;">🛡️</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-slate-800">Forever Support 🛡️</h3>
+                            <span class="mt-2 text-xs font-semibold text-rose-600 bg-white/80 px-3 py-1 rounded-full">Tap to flip ✨</span>
+                        </div>
+                        <!-- Back -->
+                        <div class="flip-card-back bg-gradient-to-br from-rose-500 to-blush-500 text-white p-6 flex flex-col items-center justify-center text-center shadow-inner">
+                            <p class="text-base sm:text-lg font-medium leading-relaxed">
+                                "Whether you're happy or upset, your bro is always standing right behind you." 💪
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. MEMORY GALLERY ("Bestie & Bro Moments 📸")
+             ========================================================= -->
+        <section class="space-y-6">
+            <div class="text-center space-y-1.5">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                    Bestie & Bro Moments 📸
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium">
+                    Tap any Polaroid to view up close 💕
+                </p>
+            </div>
+
+            <!-- Responsive Polaroid Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Photo 1 -->
+                <div 
+                    onclick="openLightbox('photo-6.jpg', 'Cutest Candid Duo 🥰✨')"
+                    class="group bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-blush-100 cursor-pointer transform transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                >
+                    <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-cream-100">
+                        <img 
+                            src="photo-6.jpg" 
+                            alt="Vaishu and Yash candid pose" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/300x400/ffe3e8/f43f67?text=Bestie+Moment+1'"
+                        >
+                    </div>
+                    <p class="mt-2.5 text-center font-handwriting text-lg sm:text-xl font-bold text-slate-700">
+                        Cutest Duo 🥰
+                    </p>
+                </div>
+
+                <!-- Photo 2 -->
+                <div 
+                    onclick="openLightbox('photo-5.jpg', 'Always Having Each Other’s Back 🌟💫')"
+                    class="group bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-blush-100 cursor-pointer transform transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                >
+                    <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-cream-100">
+                        <img 
+                            src="photo-5.jpg" 
+                            alt="Vaishu looking at Yash smiling" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/300x400/fef8ed/d97706?text=Bestie+Moment+2'"
+                        >
+                    </div>
+                    <p class="mt-2.5 text-center font-handwriting text-lg sm:text-xl font-bold text-slate-700">
+                        Purest Smiles 🌟
+                    </p>
+                </div>
+
+                <!-- Photo 3 -->
+                <div 
+                    onclick="openLightbox('photo-3.jpg', 'Sibling & Bestie Vibes Forever 💖🎉')"
+                    class="group bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-blush-100 cursor-pointer transform transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                >
+                    <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-cream-100">
+                        <img 
+                            src="photo-3.jpg" 
+                            alt="Yash and Vaishu selfie" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/300x400/efeaff/9d7bff?text=Bestie+Moment+3'"
+                        >
+                    </div>
+                    <p class="mt-2.5 text-center font-handwriting text-lg sm:text-xl font-bold text-slate-700">
+                        Bro & Sis Vibes 💖
+                    </p>
+                </div>
+
+                <!-- Photo 4 -->
+                <div 
+                    onclick="openLightbox('photo-2.jpg', 'Unstoppable Team Yash & Vaishu 🌸✨')"
+                    class="group bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-blush-100 cursor-pointer transform transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                >
+                    <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-cream-100">
+                        <img 
+                            src="photo-2.jpg" 
+                            alt="Vaishu and Yash outdoor selfie" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/300x400/ffe3e8/f43f67?text=Bestie+Moment+4'"
+                        >
+                    </div>
+                    <p class="mt-2.5 text-center font-handwriting text-lg sm:text-xl font-bold text-slate-700">
+                        Golden Memories 🌸
+                    </p>
+                </div>
+
+                <!-- Photo 5 (Spans nicely on mobile 2-col grid) -->
+                <div 
+                    onclick="openLightbox('photo-4.jpg', 'My Sweetest Sister & Bestie Forever 💕🧋')"
+                    class="col-span-2 sm:col-span-1 max-w-[240px] sm:max-w-none mx-auto w-full group bg-white p-2.5 pb-4 rounded-2xl shadow-md border border-blush-100 cursor-pointer transform transition duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                >
+                    <div class="aspect-[3/4] w-full overflow-hidden rounded-xl bg-cream-100">
+                        <img 
+                            src="photo-4.jpg" 
+                            alt="Vaishu and Yash happy moment" 
+                            class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                            onerror="this.src='https://placehold.co/300x400/fef8ed/d97706?text=Bestie+Moment+5'"
+                        >
+                    </div>
+                    <p class="mt-2.5 text-center font-handwriting text-lg sm:text-xl font-bold text-slate-700">
+                        Forever & Always 💕
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. INTERACTIVE "BESTIE & BRO BOND METER" & VIBE CHECK
+             ========================================================= -->
+        <section class="bg-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-lavender-200 shadow-lg space-y-8">
+            
+            <!-- Bond Meter Part -->
+            <div class="text-center space-y-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+                    Bestie & Bro Bond Meter 💯
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">
+                    Tap the button to test our sibling & friendship level!
+                </p>
+
+                <!-- Progress Bar Track -->
+                <div class="max-w-md mx-auto bg-blush-100 h-6 rounded-full p-1 overflow-hidden shadow-inner relative">
+                    <div 
+                        id="bondProgressBar" 
+                        class="h-full w-[25%] bg-gradient-to-r from-blush-400 via-pink-500 to-amber-400 rounded-full transition-all duration-700 ease-out flex items-center justify-end pr-2"
+                    >
+                    </div>
+                </div>
+
+                <!-- Bond Status Text -->
+                <p id="bondStatusText" class="text-sm sm:text-base font-bold text-blush-500 min-h-[1.5rem]">
+                    Current Level: 25% — Tap to Boost! 🚀
+                </p>
+
+                <button 
+                    id="boostBondBtn"
+                    onclick="boostBondMeter(event)"
+                    class="px-6 py-3 rounded-full bg-lavender-400 hover:bg-purple-500 text-white font-semibold text-sm sm:text-base shadow-md active:scale-95 transition cursor-pointer"
+                >
+                    Boost Our Bond ⚡💖
+                </button>
+            </div>
+
+            <hr class="border-blush-100">
+
+            <!-- Instant Vibe Check / Mood Buttons -->
+            <div class="text-center space-y-4">
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-800">
+                    Vaishu's Instant Vibe Check 🌈
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500">
+                    How are you feeling right now, bacha? Tap a mood:
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button 
+                        onclick="showMoodNote('low', event)"
+                        class="px-4 py-2.5 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200 text-blush-600 font-semibold text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                    >
+                        Feeling Low? 🥺
+                    </button>
+                    <button 
+                        onclick="showMoodNote('laugh', event)"
+                        class="px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 font-semibold text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                    >
+                        Need a Laugh? 😁
+                    </button>
+                    <button 
+                        onclick="showMoodNote('miss', event)"
+                        class="px-4 py-2.5 rounded-2xl bg-lavender-50 hover:bg-lavender-100 border border-lavender-200 text-purple-700 font-semibold text-xs sm:text-sm transition active:scale-95 cursor-pointer"
+                    >
+                        Missing Your Bro? 💖
+                    </button>
+                </div>
+
+                <!-- Mood Response Card -->
+                <div id="moodResponseBox" class="hidden max-w-md mx-auto mt-4 p-4 rounded-2xl bg-gradient-to-r from-blush-50 via-cream-100 to-lavender-50 border border-blush-200 text-slate-700 text-sm sm:text-base font-medium shadow-sm transition-all">
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-6 text-xs sm:text-sm text-slate-500 space-y-1">
+            <p class="font-medium text-slate-600">Made with infinite love & care for Vaishu 💖</p>
+            <p>Your Best Friend & Bro, Yash ✨</p>
+        </footer>
+
+    </main>
+
+    <!-- =========================================================
+         SPECIAL LETTER MODAL (WITH WATERMARK & VERBATIM MESSAGE)
+         ========================================================= -->
+    <div 
+        id="letterModal" 
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-300"
+        onclick="closeLetterModalOnBackdrop(event)"
+    >
+        <div class="relative w-full max-w-lg bg-cream-50 rounded-[2rem] shadow-2xl border-2 border-blush-200 overflow-hidden transform transition-all duration-300 scale-95 opacity-0" id="letterModalCard">
+            
+            <!-- Subtle Low-Opacity Watermark Background Photo -->
+            <div class="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+                <img 
+                    src="photo-6.jpg" 
+                    alt="Watermark" 
+                    class="w-full h-full object-cover object-center opacity-[0.12] scale-105"
+                >
+                <!-- Soft translucent overlay to guarantee crisp text legibility -->
+                <div class="absolute inset-0 bg-cream-50/40"></div>
+            </div>
+
+            <!-- Modal Header -->
+            <div class="relative z-10 flex items-center justify-between px-6 pt-5 pb-3 border-b border-blush-100/80">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">💌</span>
+                    <span class="font-bold text-slate-800 text-base sm:text-lg">For My Sweet Sister Vaishu</span>
+                </div>
+                <button 
+                    onclick="closeLetterModal()"
+                    aria-label="Close Letter"
+                    class="w-9 h-9 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-600 flex items-center justify-center font-bold text-lg transition cursor-pointer"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Letter Content Body -->
+            <div class="relative z-10 p-6 sm:p-8 max-h-[75vh] overflow-y-auto letter-scroll space-y-6">
+                
+                <!-- Verbatim Heartfelt Message -->
+                <p class="text-slate-900 text-base sm:text-[17px] leading-relaxed font-medium whitespace-pre-line">to my bestfriend and also my sweet sister vaishu . yrr mai tujhse bht pyaar krta hun tujhe apni bahen maanta hun , tujhe kabhi dukhi nahi dekh skta mai 💕. mai hamesha tere saath rahunga don't worry tujhe jb bhi meri jarurat hogi hamesha tera saath dunga ✨. haan maana mai kbhi kabhi tujhe gussa krdeta hun pr mai kbhi tera bura nhi sochta aur kbhi kbhi khud bhi gussa ho jaata hun 😁. but mai jyada din tk tujhse gussa nhi reh skta mai hmesha tere saath rahunga .</p>
+
+                <!-- Highlighted Larger Sentence -->
+                <div class="py-3 px-4 rounded-2xl bg-blush-100/80 border border-blush-200 text-center shadow-sm">
+                    <p class="text-xl sm:text-2xl font-bold text-blush-600 tracking-tight leading-snug">
+                        i love you bacha , beta , my cutie sis
+                    </p>
+                </div>
+
+                <!-- Sign-off -->
+                <div class="pt-1 text-right space-y-1">
+                    <p class="text-base sm:text-lg font-semibold text-slate-800">
+                        your best friend and bro 💖💕✨
+                    </p>
+                    <p class="font-handwriting text-2xl sm:text-3xl font-bold text-blush-500">
+                        - Yash
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         PHOTO LIGHTBOX MODAL
+         ========================================================= -->
+    <div 
+        id="lightboxModal" 
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/80 backdrop-blur-md"
+        onclick="closeLightbox()"
+    >
+        <div class="relative max-w-md w-full bg-white p-3 pb-5 rounded-3xl shadow-2xl space-y-3" onclick="event.stopPropagation()">
+            <button 
+                onclick="closeLightbox()"
+                aria-label="Close Photo"
+                class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-blush-500 text-white font-bold shadow-lg flex items-center justify-center hover:bg-blush-600 transition cursor-pointer"
+            >
+                ✕
+            </button>
+            <div class="aspect-[3/4] w-full overflow-hidden rounded-2xl bg-cream-100">
+                <img id="lightboxImg" src="" alt="Enlarged memory" class="w-full h-full object-cover object-top">
+            </div>
+            <p id="lightboxCaption" class="text-center font-handwriting text-2xl font-bold text-slate-800"></p>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE JAVASCRIPT LOGIC
+         ========================================================= -->
+    <script>
+        // Spawn celebratory floating hearts & sparkles at click/tap coordinates
+        function spawnHearts(event, count = 12) {
+            const emojis = ['💖', '💕', '✨', '🌸', '🥰', '💫', '💛'];
+            const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+            const originY = event && event.clientY ? event.clientY : window.innerHeight / 2;
+
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'floating-particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                const offsetX = (Math.random() - 0.5) * 140;
+                const offsetY = (Math.random() - 0.5) * 40;
+                particle.style.left = `${originX + offsetX}px`;
+                particle.style.top = `${originY + offsetY}px`;
+                particle.style.fontSize = `${Math.floor(Math.random() * 14) + 18}px`;
+                particle.style.animationDuration = `${(Math.random() * 1.2 + 1.8).toFixed(2)}s`;
+
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 3000);
+            }
+        }
+
+        // 1. Hero Surprise Reveal
+        function triggerSurprise(event) {
+            spawnHearts(event, 18);
+            const msgBox = document.getElementById('surpriseMessage');
+            const btn = document.getElementById('surpriseBtn');
+            
+            if (msgBox.classList.contains('hidden')) {
+                msgBox.classList.remove('hidden');
+                btn.innerHTML = '<span>Yay! Tap Again for More Love 💖✨</span>';
+            }
+        }
+
+        // 2. Flip Cards Logic
+        function flipCard(cardElement, event) {
+            cardElement.classList.toggle('flipped');
+            if (cardElement.classList.contains('flipped')) {
+                spawnHearts(event, 6);
+            }
+        }
+
+        // 3. Special Letter Modal Logic
+        function openLetterModal(event) {
+            spawnHearts(event, 16);
+            const modal = document.getElementById('letterModal');
+            const card = document.getElementById('letterModalCard');
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Trigger smooth entrance transition
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        function closeLetterModal() {
+            const modal = document.getElementById('letterModal');
+            const card = document.getElementById('letterModalCard');
+            
+            card.classList.remove('scale-100', 'opacity-100');
+            card.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 220);
+        }
+
+        function closeLetterModalOnBackdrop(event) {
+            if (event.target.id === 'letterModal') {
+                closeLetterModal();
+            }
+        }
+
+        // 4. Memory Gallery Lightbox
+        function openLightbox(imgSrc, caption) {
+            const lightbox = document.getElementById('lightboxModal');
+            document.getElementById('lightboxImg').src = imgSrc;
+            document.getElementById('lightboxCaption').textContent = caption;
+            
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightboxModal');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // 5. Bestie & Bro Bond Meter
+        let bondLevel = 25;
+        function boostBondMeter(event) {
+            const bar = document.getElementById('bondProgressBar');
+            const status = document.getElementById('bondStatusText');
+            const btn = document.getElementById('boostBondBtn');
+
+            if (bondLevel < 100) {
+                bondLevel += 25;
+                bar.style.width = `${bondLevel}%`;
+                spawnHearts(event, 10);
+
+                if (bondLevel === 50) {
+                    status.textContent = 'Current Level: 50% — Super Besties! 🌟';
+                } else if (bondLevel === 75) {
+                    status.textContent = 'Current Level: 75% — Sweetest Sibling Duo! 💕';
+                } else if (bondLevel >= 100) {
+                    status.textContent = '1000% Unbreakable Bestie & Sibling Bond 💯💖✨';
+                    btn.textContent = 'Maxed Out! Forever Team Yash & Vaishu 🎉';
+                    spawnHearts(event, 24);
+                }
+            } else {
+                spawnHearts(event, 18);
+            }
+        }
+
+        // 6. Instant Vibe Check / Mood Notes
+        const moodNotes = {
+            low: "Hey Vaishu, don't ever feel low bacha! Remember your bro Yash is always right here for you. Take a deep breath, smile that pretty smile, and tell me everything! 🥺💖",
+            laugh: "Reminder: Even when we get mad at each other for 5 minutes, we can't stay serious for long because we're both too dramatic! 😁😂✨",
+            miss: "Your bro is literally one call or text away! Whenever you miss me, just ping me—always ready for my sweet sister! 💖🚀"
+        };
+
+        function showMoodNote(moodKey, event) {
+            spawnHearts(event, 8);
+            const box = document.getElementById('moodResponseBox');
+            box.textContent = moodNotes[moodKey];
+            box.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
